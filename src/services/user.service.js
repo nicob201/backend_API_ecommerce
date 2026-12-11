@@ -43,7 +43,7 @@ async function deleteUserById(uid) {
 
 // Cambia el rol del usuario dado su Id
 async function changeUserRole(uid, newRole) {
-  const user = await userModel.findByIdAndUpdate(uid, { role: newRole }, { new: true });
+  const user = await userModel.findByIdAndUpdate(uid, { role: newRole }, { returnDocument: "after" });
   return user ? new UserDTO(user) : null;
 }
 
@@ -52,7 +52,7 @@ async function updateUserDocuments(uid, documents) {
   return await userModel.findByIdAndUpdate(
     uid,
     { $push: { documents: { $each: documents } } },
-    { new: true }
+    { returnDocument: "after" }
   );
 }
 
